@@ -83,6 +83,13 @@ const META = {
 
 const DOCUMENTS = [
   {
+    sl: "Basic Computer Forensics (INsig2)",
+    en: "Basic Computer Forensics (INsig2)",
+    type: { sl: "DIGITALNA FORENZIKA / 27. NOVEMBER 2026", en: "DIGITAL FORENSICS / 27 NOVEMBER 2026" },
+    verificationUrl: "https://www.credly.com/badges/8e7bfc01-ddeb-4375-9967-72223020a4ba",
+    pdfUrl: "/basic-computer-forensics-insig2.pdf",
+  },
+  {
     sl: "Potrdilo Beijing Jiaotong University",
     en: "Beijing Jiaotong University credential",
     type: { sl: "ŠTUDENTSKA IZMENJAVA · 2015", en: "STUDENT EXCHANGE · 2015" },
@@ -1383,20 +1390,44 @@ export default function App() {
                     <FileCheck2 size={21} strokeWidth={1.6} aria-hidden="true" />
                     <strong>{documentName}</strong>
                     <small>{document.type[lang]}</small>
-                    <span className="proof-available">{t.credentials.available}</span>
-                    <a
-                      className="document-request"
-                      href={createDocumentRequestLink(
-                        `${t.credentials.requestDocumentSubject} – ${documentName}`,
-                        requestBody,
-                      )}
-                      aria-label={`${t.credentials.requestCta}: ${documentName}`}
-                      onClick={() => trackEvent("document_request", { document: document.en })}
-                    >
-                      <Mail size={15} aria-hidden="true" />
-                      {t.credentials.requestCta}
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
+                    <span className="proof-available">{document.verificationUrl ? (lang === "sl" ? "JAVNO PREVERLJIVO" : "PUBLICLY VERIFIABLE") : t.credentials.available}</span>
+                    {document.verificationUrl ? (
+                      <div className="flex flex-col items-start gap-2 max-[500px]:col-start-2">
+                        <a
+                          className="document-request"
+                          href={document.verificationUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {lang === "sl" ? "PREVERI PRISTNOST" : "VERIFY CREDENTIAL"}
+                          <ArrowUpRight size={15} aria-hidden="true" />
+                        </a>
+                        {document.pdfUrl && (
+                          <a
+                            className="document-request"
+                            href={document.pdfUrl}
+                            aria-label={lang === "sl" ? "Odpri potrdilo (PDF, kopija s Credlyja)" : "Open certificate (PDF, Credly copy)"}
+                          >
+                            {lang === "sl" ? "POTRDILO (PDF)" : "CERTIFICATE (PDF)"}
+                            <Download size={15} aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    ) : (
+                      <a
+                        className="document-request"
+                        href={createDocumentRequestLink(
+                          `${t.credentials.requestDocumentSubject} – ${documentName}`,
+                          requestBody,
+                        )}
+                        aria-label={`${t.credentials.requestCta}: ${documentName}`}
+                        onClick={() => trackEvent("document_request", { document: document.en })}
+                      >
+                        <Mail size={15} aria-hidden="true" />
+                        {t.credentials.requestCta}
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    )}
                   </article>
                 );
               })}
