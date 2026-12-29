@@ -104,6 +104,7 @@ const DOCUMENTS = [
 const CONTENT = {
   sl: {
     nav: {
+      proofExample: "Kako pomagam",
       about: "Profil",
       expertise: "Pristop",
       experience: "Kariera",
@@ -118,13 +119,13 @@ const CONTENT = {
     skip: "Preskoči na vsebino",
     intro: "NALAGAM PERSPEKTIVO",
     hero: {
-      eyebrow: "OPERATIVA · SKLADNOST · MEDNARODNO",
+      eyebrow: "PODATKI · AVTOMATIZACIJA · PROCESI",
       firstName: "Renato",
       lastName: "Koštomaj",
-      role: "Davčna analitika, digitalna forenzika in čezmejno evropsko sodelovanje.",
-      lead: "Kjer se srečajo regulativa, ljudje in izvedba, ustvarim jasnost, ritem in rezultat.",
-      primary: "Razišči moj profil",
-      secondary: "Poveživa se",
+      role: "Povežem podatke in poenostavim ponavljajoče se delo.",
+      lead: "Za ekipe, ki usklajujejo več virov podatkov, ročno preverjajo odstopanja ali znova pripravljajo ista poročila.",
+      primary: "Poglej konkreten primer",
+      secondary: "Pogovor o sodelovanju",
       portraitAlt: "Renato Koštomaj",
       portraitCaption: "MARIBOR · SLOVENIJA",
       status: "Na voljo za nove povezave",
@@ -338,6 +339,7 @@ const CONTENT = {
   },
   en: {
     nav: {
+      proofExample: "How I help",
       about: "Profile",
       expertise: "Approach",
       experience: "Career",
@@ -352,13 +354,13 @@ const CONTENT = {
     skip: "Skip to content",
     intro: "LOADING PERSPECTIVE",
     hero: {
-      eyebrow: "OPERATIONS · COMPLIANCE · INTERNATIONAL",
+      eyebrow: "DATA · AUTOMATION · PROCESSES",
       firstName: "Renato",
       lastName: "Koštomaj",
-      role: "Tax analytics, digital forensics and cross-border European cooperation.",
-      lead: "Where regulation, people and execution meet, I create clarity, rhythm and results.",
-      primary: "Explore my profile",
-      secondary: "Let's connect",
+      role: "I bring data together and simplify repetitive work.",
+      lead: "For teams that reconcile multiple data sources, investigate discrepancies by hand, or rebuild the same reports.",
+      primary: "See a worked example",
+      secondary: "Discuss working together",
       portraitAlt: "Renato Koštomaj",
       portraitCaption: "MARIBOR · SLOVENIA",
       status: "Open to new connections",
@@ -917,7 +919,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["home", "about", "expertise", "experience", "cases", "credentials", "contact"];
+    const sectionIds = ["home", "proofExample", "about", "expertise", "experience", "cases", "credentials", "contact"];
     const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
     const observer = new IntersectionObserver(
       (entries) => {
@@ -1017,7 +1019,7 @@ export default function App() {
         </a>
 
         <nav className="nav-links" aria-label={t.navigationLabel}>
-          {Object.entries(t.nav).slice(0, 5).map(([key, label]) => (
+          {Object.entries(t.nav).filter(([key]) => key !== "contact").map(([key, label]) => (
             <a
               href={`#${key}`}
               key={key}
@@ -1104,15 +1106,12 @@ export default function App() {
             <p className="opening-role">{t.hero.role}</p>
             <p className="opening-lead">{t.hero.lead}</p>
             <div className="opening-actions">
-              <a className="action action--solid" href="#about">
+              <a className="action action--solid" href="#proofExample">
                 {t.hero.primary}<ArrowDown size={17} aria-hidden="true" />
               </a>
               <a
                 className="action action--glass"
-                href={CONTACT.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => trackEvent("contact_click", { channel: "linkedin", location: "hero" })}
+                href="#contact"
               >
                 {t.hero.secondary}<ArrowUpRight size={17} aria-hidden="true" />
               </a>
@@ -1145,6 +1144,43 @@ export default function App() {
             ))}
           </div>
         </div>
+
+        <section className="new-proof" id="proofExample">
+          <div className="section-code">{lang === "sl" ? "KAKO POMAGAM" : "HOW I HELP"}</div>
+          <div className="new-proof-heading">
+            <h2>{lang === "sl" ? "Manj ročnega dela." : "Less manual work."}<br /><span>{lang === "sl" ? "Več jasnosti." : "More clarity."}</span></h2>
+            <p>{lang === "sl" ? "Ko so podatki razpršeni, opravila ponavljajoča in odločitve zahtevajo preverjanje, pomagam oblikovati boljši način dela." : "When data is scattered, tasks repeat and decisions need verification, I help create a better way of working."}</p>
+          </div>
+          <div className="new-proof-cards">
+            {(lang === "sl" ? [
+              ["Odkrijmo neskladja", "Povežimo različne izvoze, najdimo podvojene zapise in ohranimo sled do izvirnika."],
+              ["Avtomatizirajmo rutino", "Prepoznajmo ponavljajoča se opravila in izdelajmo preverljiv postopek za poročila ali pripravo osnutkov."],
+              ["Poenostavimo procese", "Odstranimo odvečne korake in uredimo, kaj mora človek preveriti ter kdaj."],
+            ] : [
+              ["Find discrepancies", "Connect exports, identify duplicate records and retain a trace to the original."],
+              ["Automate routine work", "Identify repeat tasks and build a verifiable workflow for reports or drafts."],
+              ["Simplify processes", "Remove unnecessary steps and make human checks clear."],
+            ]).map(([title, detail]) => (
+              <article key={title}><h3>{title}</h3><p>{detail}</p></article>
+            ))}
+          </div>
+          <article className="new-proof-case v7-case">
+            <div className="section-code">{lang === "sl" ? "KONKRETEN PRIMER · AVTOMATIZACIJA" : "PRACTICAL EXAMPLE · AUTOMATION"}</div>
+            <h3>{lang === "sl" ? "Od e-pošte do obdelanih naročil." : "From email to processed orders."}</h3>
+            <p className="v7-lead">{lang === "sl" ? "Kako lahko podjetje razbremeni ekipo, ki vsak dan obravnava veliko naročil in povpraševanj." : "How a business can reduce the workload of a team handling many orders and inquiries every day."}</p>
+            <picture className="v7-diagram">
+              <source media="(max-width: 760px)" srcSet={`${BASE}automation-workflow-${lang}-mobile.svg`} />
+              <img src={`${BASE}automation-workflow-${lang}-desktop.svg`} alt={lang === "sl" ? "Primer 24 prejetih sporočil: sistem razvrsti pošto in preveri zalogo ter pogoje. 10 naročil na zalogi rezervira in potrdi, pri 4 brez zaloge sproži nabavo in po potrditvi dobave pripravi obvestilo, za 7 povpraševanj pripravi odgovor ali ponudbo, za 3 nepopolna naročila pripravi vprašanje. Zaposleni medtem opravlja drugo delo ter pozneje potrdi osnutke in reši izjeme." : "Example of 24 messages: the system classifies mail and checks stock and terms. It reserves and confirms 10 in-stock orders, initiates replenishment and prepares a delivery update once confirmed for 4, drafts replies or quotes for 7 inquiries, and drafts questions for 3 incomplete orders. The employee does other work in parallel, then approves drafts and resolves exceptions."} />
+            </picture>
+            <div className="v7-conclusion">
+              <div>
+                <p className="proof-takeaway">{lang === "sl" ? "Manj administracije. Več časa za stranke in drugo delo." : "Less administration. More time for customers and other work."}</p>
+                <p className="proof-disclaimer">{lang === "sl" ? "Zamišljen primer, ne že izveden projekt. Potrebne so povezave z zalogami in nabavo ter dogovorjena pravila. Roke dobave potrdi dobavitelj; prihranke preverimo v praksi." : "Illustrative example, not an implemented project. It requires inventory and purchasing integrations and agreed rules. Delivery dates need supplier confirmation; savings are validated in practice."}</p>
+              </div>
+              <a className="action action--solid" href="#contact">{lang === "sl" ? "Pogovor o sodelovanju" : "Discuss working together"}</a>
+            </div>
+          </article>
+        </section>
 
         <section className="manifesto" id="about">
           <div className="section-code enter">{t.about.index}</div>
